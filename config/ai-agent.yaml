@@ -1988,7 +1988,7 @@ tools:
   google_calendar:
     enabled: false
 mcp:
-  enabled: false
+  enabled: true
   servers:
     weather:
       transport: stdio
@@ -2025,6 +2025,30 @@ mcp:
           expose_as: mcp_aviation_atis
           description: Get current ATIS for an ICAO airport code (e.g., LSMP, KJFK)
           speech_field: atis_text
+    suitecrm_radius:
+      transport: stdio
+      command:
+        - python3
+        - '-m'
+        - mcp_suitecrm_radius
+      env:
+        MCP_TRANSPORT: stdio
+        CRM_HOST: ${SUITECRM_HOST}
+        CRM_USER: ${SUITECRM_USER}
+        CRM_PASS: ${SUITECRM_PASS}
+        CRM_APPLICATION: AVA
+        LOG_LEVEL: INFO
+      defaults:
+        timeout_ms: 12000
+        slow_response_threshold_ms: 2500
+        slow_response_message: Sto controllando il tuo ticket, un attimo...
+      tools:
+        - name: get_case_by_number
+          expose_as: mcp_suitecrm_get_case
+          description: Recupera ticket di assistenza per numero progressivo
+        - name: get_case_updates
+          expose_as: mcp_suitecrm_case_updates
+          description: Lista degli ultimi aggiornamenti pubblici di un ticket
 vad:
   enhanced_enabled: true
   fallback_buffer_size: 128000
